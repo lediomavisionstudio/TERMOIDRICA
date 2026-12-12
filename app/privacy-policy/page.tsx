@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   const mail = COMPANY.email;
   return (
-    <LegalPage title="Privacy Policy" updated="21 novembre 2026">
+    <LegalPage title="Privacy Policy" updated="12 dicembre 2026">
       <p>
         La presente informativa descrive le modalità di trattamento dei dati
         personali degli utenti che consultano il sito e utilizzano i servizi
@@ -29,6 +29,8 @@ export default function PrivacyPolicyPage() {
       <ul>
         <li>Sede: {COMPANY.address}</li>
         <li>Partita IVA: {COMPANY.piva}</li>
+        <li>REA: [DA COMPILARE]</li>
+        <li>PEC: [DA COMPILARE]</li>
         <li>
           Email: <a href={`mailto:${mail}`}>{mail}</a>
         </li>
@@ -83,27 +85,33 @@ export default function PrivacyPolicyPage() {
       <h2>5. Destinatari dei dati</h2>
       <p>
         I dati non sono diffusi né ceduti a terzi per finalità di marketing.
-        Possono essere trattati da fornitori di servizi tecnici che agiscono in
-        qualità di Responsabili del trattamento, tra cui:
+        Possono essere trattati dai seguenti fornitori di servizi tecnici, che
+        agiscono in qualità di Responsabili del trattamento (art. 28 GDPR):
       </p>
       <ul>
-        <li>fornitore di hosting e distribuzione del sito (infrastruttura cloud);</li>
         <li>
-          fornitore del servizio di invio delle email generate dal modulo di
-          contatto;
+          <strong>Cloudflare, Inc.</strong> — hosting, distribuzione (CDN) e
+          sicurezza del sito (piattaforma Cloudflare Pages).
         </li>
         <li>
-          servizio di mappe utilizzato per mostrare la posizione della sede.
+          <strong>Resend (Plus Five Five, Inc.)</strong> — servizio di invio
+          delle email generate dal modulo di richiesta preventivo.
+        </li>
+        <li>
+          <strong>OpenStreetMap Foundation</strong> — mappa della sede,
+          caricata esclusivamente previo consenso dell&apos;utente.
         </li>
       </ul>
 
       <h2>6. Trasferimento dei dati extra-UE</h2>
       <p>
-        Alcuni fornitori potrebbero trattare i dati su server situati fuori
-        dall&apos;Unione Europea. In tali casi il trasferimento avviene nel
+        Alcuni dei fornitori sopra indicati (in particolare Cloudflare e Resend)
+        hanno sede negli Stati Uniti e possono trattare i dati su server situati
+        fuori dall&apos;Unione Europea. In tali casi il trasferimento avviene nel
         rispetto degli artt. 44 e seguenti del GDPR, mediante garanzie adeguate
-        quali le Clausole Contrattuali Standard approvate dalla Commissione
-        Europea.
+        quali le Clausole Contrattuali Standard (SCC) approvate dalla Commissione
+        Europea ed eventuale adesione del fornitore al Data Privacy Framework
+        UE-USA.
       </p>
 
       <h2>7. Periodo di conservazione</h2>
@@ -140,7 +148,24 @@ export default function PrivacyPolicyPage() {
         personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>).
       </p>
 
-      <h2>10. Modifiche alla presente informativa</h2>
+      <h2>10. Processi decisionali automatizzati</h2>
+      <p>
+        Il Titolare non adotta processi decisionali automatizzati, inclusa la
+        profilazione, ai sensi dell&apos;art. 22 del GDPR. I dati non sono
+        utilizzati per attività di marketing o di profilazione.
+      </p>
+
+      <h2>11. Consenso tramite il modulo di contatto</h2>
+      <p>
+        Prima dell&apos;invio del modulo di richiesta preventivo è richiesta la
+        presa visione della presente informativa tramite apposita casella di
+        conferma. Il conferimento dei dati contrassegnati come obbligatori è
+        necessario per dare seguito alla richiesta; il mancato conferimento rende
+        impossibile fornire il riscontro richiesto. Per i cookie si rimanda alla{" "}
+        <a href="/cookie-policy">Cookie Policy</a>.
+      </p>
+
+      <h2>12. Modifiche alla presente informativa</h2>
       <p>
         Il Titolare si riserva di aggiornare la presente informativa. Le
         eventuali modifiche saranno pubblicate su questa pagina con la relativa

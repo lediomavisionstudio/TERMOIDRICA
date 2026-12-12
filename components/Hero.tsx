@@ -74,7 +74,7 @@ export default function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative flex flex-col overflow-hidden bg-night-900 min-h-screen supports-[height:100dvh]:min-h-[100dvh] md:min-h-0 md:items-start md:py-40 lg:py-48 lg:pt-[100px]"
+      className="relative flex flex-col overflow-hidden bg-night-900 min-h-screen supports-[height:100svh]:min-h-[100svh] md:min-h-0 md:items-start md:py-40 lg:py-48 lg:pt-[100px]"
     >
       {/* Sfondo con parallax (solo desktop) */}
       <motion.div

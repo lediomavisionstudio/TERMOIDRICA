@@ -15,7 +15,7 @@ export default function WhatsAppButton() {
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 1, type: "spring", stiffness: 260, damping: 18 }}
       whileHover={{ scale: 1.08 }}
-      style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom))" }}
+      style={{ bottom: "calc(16px + env(safe-area-inset-bottom))" }}
       className="whatsapp-fab fixed right-4 z-[700] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-card sm:right-6"
     >
       <svg className="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">

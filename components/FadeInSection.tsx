@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -16,10 +16,11 @@ type Props = {
 };
 
 /**
- * Wraps any content and reveals it with a spring transition when it scrolls
- * into view (once). `from` is the side the element enters from:
- *   left  → starts at x:-distance   right → starts at x:+distance
- *   up    → starts at y:+distance (below)   down → starts at y:-distance (above)
+ * Wraps any content and reveals it when it scrolls into view (once).
+ * Per evitare overflow orizzontale su mobile, il reveal usa SOLO opacity +
+ * translateY (mai translateX): `from` controlla solo il verso verticale
+ * ("down" entra dall'alto, tutti gli altri dal basso). Rispetta
+ * prefers-reduced-motion (solo fade, nessuno spostamento).
  */
 export default function FadeInSection({
   children,
@@ -30,21 +31,15 @@ export default function FadeInSection({
   as = "div",
 }: Props) {
   const MotionTag = motion[as] as typeof motion.div;
+  const reduceMotion = useReducedMotion();
 
-  const offset =
-    from === "left"
-      ? { x: -distance, y: 0 }
-      : from === "right"
-      ? { x: distance, y: 0 }
-      : from === "down"
-      ? { x: 0, y: -distance }
-      : { x: 0, y: distance }; // up
+  const y = reduceMotion ? 0 : from === "down" ? -distance : distance;
 
   return (
     <MotionTag
       className={className}
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{
         type: "spring",

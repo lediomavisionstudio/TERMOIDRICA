@@ -77,6 +77,9 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // Nessun maximum-scale: lo zoom pinch resta disponibile (accessibilità).
   themeColor: "#0C6CA6",
 };
 

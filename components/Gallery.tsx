@@ -156,6 +156,18 @@ export default function Gallery() {
             );
           })}
         </div>
+
+        <div className="mt-10 flex justify-center sm:mt-12">
+          <a
+            href="#contatti"
+            className="inline-flex h-12 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-teal-500 px-7 text-[15px] font-bold text-night-900 shadow-glow-teal transition-colors hover:bg-teal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 focus-visible:ring-offset-night-900 sm:w-auto"
+          >
+            Richiedi preventivo gratuito
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        </div>
       </div>
 
       {/* Lightbox (invariato) */}

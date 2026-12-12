@@ -1,5 +1,6 @@
 import Logo from "./Logo";
 import { COMPANY, NAV_LINKS } from "@/lib/data";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -67,9 +68,10 @@ export default function Footer() {
           <p>
             © {year} {COMPANY.name} di {COMPANY.owner}. P.IVA {COMPANY.piva}
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <a href="/privacy-policy" className="hover:text-white">Privacy Policy</a>
             <a href="/cookie-policy" className="hover:text-white">Cookie Policy</a>
+            <CookieSettingsButton className="underline-offset-2 hover:text-white hover:underline" />
           </div>
         </div>
       </div>

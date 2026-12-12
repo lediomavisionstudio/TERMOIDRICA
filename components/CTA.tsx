@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { COMPANY } from "@/lib/data";
 import FadeInSection from "./FadeInSection";
 import SectionHeading from "./SectionHeading";
+import MapEmbed from "./MapEmbed";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -70,14 +71,7 @@ export default function CTA() {
                 <ContactRow label="Sede" value={COMPANY.address} icon="pin" />
                 <ContactRow label="Orari" value={COMPANY.hours} icon="clock" />
               </div>
-              <div className="overflow-hidden rounded-2xl border border-line shadow-soft">
-                <iframe
-                  title="Mappa Termoidrica GS"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=16.975%2C41.025%2C17.015%2C41.048&layer=mapnik&marker=41.0355%2C16.9930"
-                  className="h-56 w-full"
-                  loading="lazy"
-                />
-              </div>
+              <MapEmbed />
             </div>
           </FadeInSection>
 
@@ -158,12 +152,33 @@ export default function CTA() {
                     Messaggio
                   </label>
                 </div>
+                <label className="mt-6 flex cursor-pointer items-start gap-3 text-sm text-ink-500">
+                  <input
+                    type="checkbox"
+                    name="privacy"
+                    required
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-fire-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fire-500"
+                  />
+                  <span>
+                    Ho letto la{" "}
+                    <a
+                      href="/privacy-policy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-fire-600 underline underline-offset-2 hover:text-fire-700"
+                    >
+                      Privacy Policy
+                    </a>{" "}
+                    e acconsento al trattamento dei miei dati per rispondere alla
+                    richiesta.
+                  </span>
+                </label>
                 {status === "error" && (
                   <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
                     {errorMsg}
                   </p>
                 )}
-                <button type="submit" disabled={status === "sending"} className="btn-fire mt-8 w-full disabled:opacity-60">
+                <button type="submit" disabled={status === "sending"} className="btn-fire mt-6 w-full disabled:opacity-60">
                   {status === "sending" ? (
                     <>
                       <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">

@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Oswald, Space_Grotesk } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { COMPANY, SITE_URL } from "@/lib/data";
 import CookieBanner from "@/components/CookieBanner";
 
+// Inter — testo (body)
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
   display: "swap",
 });
 
-// Oswald — titoli d'impatto (condensato, autorevole)
-const oswald = Oswald({
+// Plus Jakarta Sans — titoli (display)
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-oswald",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -133,7 +135,7 @@ export default function RootLayout({
   return (
     <html
       lang="it"
-      className={`${inter.variable} ${oswald.variable} ${spaceGrotesk.variable}`}
+      className={`${inter.variable} ${jakarta.variable} ${spaceGrotesk.variable}`}
     >
       <body>
         <script

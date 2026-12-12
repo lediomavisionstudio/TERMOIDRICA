@@ -31,6 +31,13 @@ const POINTS = [
 
 const TITLE_WORDS = ["Il", "benessere", "della", "tua", "casa,"];
 
+// Benefici versione mobile: etichette dedicate + icone coerenti (tutte verde acqua).
+const MOBILE_POINTS = [
+  { label: "Preventivo gratuito e senza impegno", icon: POINTS[0].icon },
+  { label: "Pronto intervento 7 giorni su 7", icon: POINTS[1].icon },
+  { label: "Materiali certificati, lavoro garantito", icon: POINTS[2].icon },
+];
+
 const container = {
   hidden: {},
   show: { transition: { staggerChildren: 0.08, delayChildren: 0.2 } },
@@ -61,11 +68,13 @@ export default function Hero() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  const phoneHref = `tel:${COMPANY.phone.replace(/\s/g, "")}`;
+
   return (
     <section
       id="top"
       ref={ref}
-      className="relative flex min-h-0 items-start overflow-hidden bg-night-900 py-32 pt-[72px] sm:py-40 lg:py-48 lg:pt-[100px]"
+      className="relative flex min-h-0 items-start overflow-hidden bg-night-900 pt-[64px] pb-11 md:py-40 lg:py-48 lg:pt-[100px]"
     >
       {/* Sfondo con parallax (solo desktop) */}
       <motion.div
@@ -77,22 +86,101 @@ export default function Hero() {
           alt="Impianto termoidraulico Termoidrica GS: caldaia, pompa di calore e collettori in rame"
           fill
           sizes="100vw"
-          className="object-cover object-[78%_center] sm:object-center"
+          className="object-cover object-[76%_center] md:object-center"
           priority
         />
       </motion.div>
 
-      {/* Overlay: scuro a sinistra + gradiente dal basso (night) verso trasparente */}
-      <div className="absolute inset-0 bg-gradient-to-r from-night-900/95 via-night-900/70 to-night-900/20 sm:via-night-900/55 sm:to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-night-900 via-night-900/20 to-night-900/10 sm:via-night-900/15 sm:to-transparent" />
-      {/* Scrim extra su mobile per leggibilita del testo sopra l'impianto */}
-      <div className="absolute inset-0 bg-night-900/25 sm:hidden" />
+      {/* Overlay: scuro a sinistra + gradiente dal basso (night) verso trasparente.
+          Su mobile (<md) e' rinforzato per garantire il contrasto WCAG AA del testo,
+          senza spegnere del tutto l'impianto sullo sfondo. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-night-900/92 via-night-900/68 to-night-900/38 md:from-night-900/95 md:via-night-900/55 md:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-night-900 via-night-900/30 to-night-900/15 md:via-night-900/15 md:to-transparent" />
+      {/* Scrim extra uniforme su mobile per leggibilita del testo sopra l'impianto */}
+      <div className="absolute inset-0 bg-night-900/25 md:hidden" />
       {/* Bagliore caldo (blur pesante: nascosto su mobile per performance) */}
-      <div className="pointer-events-none absolute -bottom-32 -right-24 hidden h-96 w-96 rounded-full bg-fire-500/20 blur-[120px] sm:block" />
-      <div className="pointer-events-none absolute top-24 right-1/3 hidden h-80 w-80 rounded-full bg-teal-500/10 blur-[120px] sm:block" />
+      <div className="pointer-events-none absolute -bottom-32 -right-24 hidden h-96 w-96 rounded-full bg-fire-500/20 blur-[120px] md:block" />
+      <div className="pointer-events-none absolute top-24 right-1/3 hidden h-80 w-80 rounded-full bg-teal-500/10 blur-[120px] md:block" />
 
-      {/* Contenuto */}
-      <div className="container-x relative z-10 py-8 sm:py-12">
+      {/* ===================== CONTENUTO MOBILE (<md) ===================== */}
+      <div className="container-x relative z-10 py-7 md:hidden">
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="max-w-xl"
+        >
+          {/* Badge */}
+          <motion.div
+            variants={wordUp}
+            className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1.5"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-teal-400">
+              Dal 2001 in Puglia
+            </span>
+          </motion.div>
+
+          {/* H1 */}
+          <motion.h1
+            variants={wordUp}
+            className="mt-4 font-display font-extrabold normal-case text-white [text-wrap:balance]"
+            style={{ fontSize: "clamp(1.75rem, 7vw, 2.25rem)", lineHeight: 1.12, letterSpacing: "-0.01em" }}
+          >
+            Il benessere della tua casa,{" "}
+            <span className="bg-gradient-to-r from-teal-400 to-teal-500 bg-clip-text text-transparent">
+              impianti che durano
+            </span>
+          </motion.h1>
+
+          {/* Paragrafo */}
+          <motion.p
+            variants={wordUp}
+            className="mt-4 text-[14px] font-normal normal-case text-white/85"
+            style={{ lineHeight: 1.6 }}
+          >
+            {COMPANY.name} di {COMPANY.owner} realizza impianti idraulici, termici
+            e di climatizzazione in tutta la {COMPANY.region}. Affidabilità,
+            efficienza e assistenza continua.
+          </motion.p>
+
+          {/* CTA full width */}
+          <motion.div variants={wordUp} className="mt-6 flex flex-col gap-3">
+            <a
+              href="#contatti"
+              className="flex h-12 w-full items-center justify-center rounded-full bg-teal-500 px-6 text-[15px] font-bold text-night-900 shadow-glow-teal transition-colors active:bg-teal-400"
+            >
+              Richiedi preventivo gratuito
+            </a>
+            <a
+              href={phoneHref}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-teal-400 px-6 text-[15px] font-semibold text-teal-400 transition-colors active:bg-teal-500/10"
+            >
+              <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9}>
+                <path d="M4 5c0 8 7 15 15 15l2-4-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5-4 2Z" strokeLinejoin="round" />
+              </svg>
+              Chiama ora
+            </a>
+          </motion.div>
+
+          {/* Benefici */}
+          <motion.ul variants={wordUp} className="mt-7 space-y-3.5">
+            {MOBILE_POINTS.map((p) => (
+              <li key={p.label} className="flex items-center gap-3 text-white/90">
+                <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] bg-teal-500/[0.16] text-teal-400">
+                  <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9}>
+                    {p.icon}
+                  </svg>
+                </span>
+                <span className="text-[14px] font-medium leading-snug">{p.label}</span>
+              </li>
+            ))}
+          </motion.ul>
+        </motion.div>
+      </div>
+
+      {/* ===================== CONTENUTO DESKTOP (>=md) — invariato ===================== */}
+      <div className="container-x relative z-10 hidden py-8 sm:py-12 md:block">
         <motion.div
           variants={container}
           initial="hidden"
@@ -152,7 +240,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.4, duration: 0.8 }}
-        className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/60 sm:flex"
+        className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/60 md:flex"
       >
         <span className="text-[10px] font-semibold uppercase tracking-[0.25em]">Scopri</span>
         <span className="flex h-9 w-5.5 justify-center rounded-full border border-white/40 p-1" style={{ width: 22 }}>

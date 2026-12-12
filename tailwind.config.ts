@@ -90,9 +90,9 @@ const config: Config = {
         line: "#dde3ec",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ['"Oswald"', "var(--font-oswald)", "system-ui", "sans-serif"],
-        number: ['"Space Grotesk"', "var(--font-space)", "monospace"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        number: ["var(--font-space)", "var(--font-body)", "monospace"],
       },
       boxShadow: {
         card: "0 10px 40px -18px rgba(16,32,46,0.25)",

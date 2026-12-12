@@ -35,7 +35,7 @@ export default function Navbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="container-x flex h-[72px] items-center justify-between lg:h-[100px]">
+      <nav className="container-x flex h-16 items-center justify-between md:h-[72px] lg:h-[100px]">
         <motion.a
           href="#top"
           aria-label={`${COMPANY.name} — home`}
@@ -43,7 +43,7 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <Logo navbar className="h-[52px] w-auto lg:h-[88px]" />
+          <Logo navbar className="h-[54px] w-auto md:h-[52px] lg:h-[88px]" />
         </motion.a>
 
         <ul className="hidden items-center gap-9 lg:flex">
@@ -105,7 +105,7 @@ export default function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Chiudi menu" : "Apri menu"}
           aria-expanded={open}
-          className="relative z-[600] flex h-10 w-10 items-center justify-center lg:hidden"
+          className="relative z-[600] -mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
         >
           <span className="relative flex h-5 w-6 flex-col justify-between">
             <motion.span className="block h-0.5 w-full rounded-full bg-white" animate={open ? { rotate: 45, y: 9 } : { rotate: 0, y: 0 }} transition={{ duration: 0.3 }} />

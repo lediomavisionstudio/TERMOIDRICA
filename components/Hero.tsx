@@ -86,7 +86,7 @@ export default function Hero() {
           alt="Impianto termoidraulico Termoidrica GS: caldaia, pompa di calore e collettori in rame"
           fill
           sizes="100vw"
-          className="object-cover object-[76%_center] md:object-center"
+          className="object-cover object-[70%_60%] md:object-center"
           priority
         />
       </motion.div>
@@ -98,6 +98,16 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-t from-night-900 via-night-900/30 to-night-900/15 md:via-night-900/15 md:to-transparent" />
       {/* Scrim extra uniforme su mobile per leggibilita del testo sopra l'impianto */}
       <div className="absolute inset-0 bg-night-900/25 md:hidden" />
+      {/* Overlay verticale (solo mobile) rinforzato nella zona titolo+paragrafo:
+          scuro in alto/centro, si dissolve verso il basso per non spegnere
+          l'impianto nella parte inferiore. */}
+      <div
+        className="absolute inset-0 md:hidden"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(8,16,30,0.80) 0%, rgba(8,16,30,0.70) 38%, rgba(8,16,30,0.55) 58%, rgba(8,16,30,0) 80%)",
+        }}
+      />
       {/* Bagliore caldo (blur pesante: nascosto su mobile per performance) */}
       <div className="pointer-events-none absolute -bottom-32 -right-24 hidden h-96 w-96 rounded-full bg-fire-500/20 blur-[120px] md:block" />
       <div className="pointer-events-none absolute top-24 right-1/3 hidden h-80 w-80 rounded-full bg-teal-500/10 blur-[120px] md:block" />
@@ -142,8 +152,13 @@ export default function Hero() {
 
             <motion.p
               variants={wordUp}
-              className="mt-4 text-[14px] font-normal normal-case text-white/85 [@media(max-height:700px)]:mt-3 [@media(max-height:640px)]:hidden"
-              style={{ lineHeight: 1.6 }}
+              className="mt-4 text-[15px] font-medium normal-case [@media(max-height:700px)]:mt-3 [@media(max-height:640px)]:hidden"
+              style={{
+                color: "#EAF0F8",
+                lineHeight: 1.6,
+                maxWidth: "34ch",
+                textShadow: "0 1px 12px rgba(0,0,0,0.45)",
+              }}
             >
               {COMPANY.name} di {COMPANY.owner} realizza impianti idraulici, termici
               e di climatizzazione in tutta la {COMPANY.region}. Affidabilità,

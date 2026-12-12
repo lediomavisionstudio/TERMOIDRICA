@@ -26,7 +26,7 @@ export default function Logo({
   const subColor = variant === "dark" ? "text-teal-400" : "text-teal-600";
 
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex shrink-0 items-center gap-2.5 ${className}`}>
       <Image
         src="/logo-icon.png"
         alt=""
@@ -38,12 +38,12 @@ export default function Logo({
       />
       <span className="flex flex-col justify-center leading-none">
         <span
-          className={`font-display font-extrabold leading-none tracking-tight ${wordColor} ${wordmarkClassName}`}
+          className={`whitespace-nowrap font-display font-extrabold leading-none tracking-tight ${wordColor} ${wordmarkClassName}`}
         >
           TERMOIDRICA GS
         </span>
         <span
-          className={`mt-1 font-sans font-semibold uppercase leading-none tracking-[0.14em] ${subColor} ${subtitleClassName}`}
+          className={`mt-1 whitespace-nowrap font-sans font-semibold uppercase leading-none tracking-[0.14em] ${subColor} ${subtitleClassName}`}
         >
           Impianti dal 2001
         </span>

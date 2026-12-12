@@ -120,14 +120,30 @@ export default function Gallery() {
                 onClick={() => setLightbox(i)}
                 className={`group relative overflow-hidden rounded-2xl border border-white/10 ${span}`}
               >
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
-                  loading="lazy"
-                />
+                {project.srcSet ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={project.image}
+                    srcSet={project.srcSet}
+                    sizes={project.sizes ?? "(max-width: 1024px) 50vw, 25vw"}
+                    alt={project.alt ?? project.title}
+                    width={project.width}
+                    height={project.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+                    style={{ objectPosition: project.objectPosition ?? "center" }}
+                  />
+                ) : (
+                  <Image
+                    src={project.image}
+                    alt={project.alt ?? project.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+                    loading="lazy"
+                  />
+                )}
                 {/* scrim permanente: titolo e categoria sempre leggibili */}
                 <div className="absolute inset-0 bg-gradient-to-t from-night-900 via-night-900/30 to-transparent opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
                 {/* barra fire che entra in hover */}
@@ -224,9 +240,18 @@ export default function Gallery() {
                 exit={{ scale: 0.95, opacity: 0 }}
                 transition={{ duration: 0.25 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative aspect-[3/2] w-full max-w-4xl overflow-hidden rounded-2xl"
+                className="relative inline-flex max-h-[85vh] max-w-[92vw] items-center overflow-hidden rounded-2xl bg-night-900"
               >
-                <Image src={current.image} alt={current.title} fill sizes="90vw" className="object-cover" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={current.image}
+                  srcSet={current.srcSet}
+                  sizes={current.srcSet ? "92vw" : undefined}
+                  alt={current.alt ?? current.title}
+                  width={current.width}
+                  height={current.height}
+                  className="block max-h-[85vh] w-auto max-w-full object-contain"
+                />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-6">
                   <span className="text-xs uppercase tracking-wider text-teal-400">
                     {current.category}

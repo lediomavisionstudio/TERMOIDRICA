@@ -146,6 +146,16 @@ export type Project = {
   title: string;
   category: "Idraulica" | "Riscaldamento" | "Climatizzazione";
   image: string;
+  /** Opzionali: immagine responsive ottimizzata (WebP) */
+  alt?: string;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
+  /** object-position nella card (es. "center 35%") */
+  objectPosition?: string;
+  /** Nel lightbox mostra l'immagine intera (object-contain) invece di ritagliarla */
+  lightboxContain?: boolean;
 };
 
 export const GALLERY: Project[] = [
@@ -155,10 +165,17 @@ export const GALLERY: Project[] = [
     image: "/lavori/radiante-pavimento.jpg",
   },
   {
-    title: "Centrale termica condominiale",
+    title: "Centrale termica con bollitore",
     category: "Riscaldamento",
-    image:
-      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1200&q=70",
+    image: "/lavori/centrale-termica.webp",
+    srcSet:
+      "/lavori/centrale-termica-600.webp 600w, /lavori/centrale-termica-900.webp 900w, /lavori/centrale-termica-1086.webp 1086w",
+    sizes: "(max-width: 1024px) 50vw, 25vw",
+    width: 1086,
+    height: 1448,
+    alt: "Centrale termica con caldaia a condensazione, bollitore e vasi di espansione",
+    objectPosition: "center 35%",
+    lightboxContain: true,
   },
   {
     title: "Climatizzazione uffici",

@@ -73,18 +73,20 @@ export default function Hero() {
         className="absolute inset-0"
       >
         <Image
-          src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1600&q=70"
-          alt="Tecnico Termoidrica GS al lavoro"
+          src="/hero-impianto.webp"
+          alt="Impianto termoidraulico Termoidrica GS: caldaia, pompa di calore e collettori in rame"
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[78%_center] sm:object-center"
           priority
         />
       </motion.div>
 
       {/* Overlay: scuro a sinistra + gradiente dal basso (night) verso trasparente */}
-      <div className="absolute inset-0 bg-gradient-to-r from-night-900/92 via-night-900/55 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-night-900 via-night-900/15 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-night-900/95 via-night-900/70 to-night-900/20 sm:via-night-900/55 sm:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-night-900 via-night-900/20 to-night-900/10 sm:via-night-900/15 sm:to-transparent" />
+      {/* Scrim extra su mobile per leggibilita del testo sopra l'impianto */}
+      <div className="absolute inset-0 bg-night-900/25 sm:hidden" />
       {/* Bagliore caldo (blur pesante: nascosto su mobile per performance) */}
       <div className="pointer-events-none absolute -bottom-32 -right-24 hidden h-96 w-96 rounded-full bg-fire-500/20 blur-[120px] sm:block" />
       <div className="pointer-events-none absolute top-24 right-1/3 hidden h-80 w-80 rounded-full bg-teal-500/10 blur-[120px] sm:block" />

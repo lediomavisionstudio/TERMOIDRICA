@@ -74,7 +74,7 @@ export default function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative flex min-h-0 items-start overflow-hidden bg-night-900 pt-[64px] pb-11 md:py-40 lg:py-48 lg:pt-[100px]"
+      className="relative flex flex-col overflow-hidden bg-night-900 min-h-screen supports-[height:100dvh]:min-h-[100dvh] md:min-h-0 md:items-start md:py-40 lg:py-48 lg:pt-[100px]"
     >
       {/* Sfondo con parallax (solo desktop) */}
       <motion.div
@@ -102,18 +102,24 @@ export default function Hero() {
       <div className="pointer-events-none absolute -bottom-32 -right-24 hidden h-96 w-96 rounded-full bg-fire-500/20 blur-[120px] md:block" />
       <div className="pointer-events-none absolute top-24 right-1/3 hidden h-80 w-80 rounded-full bg-teal-500/10 blur-[120px] md:block" />
 
-      {/* ===================== CONTENUTO MOBILE (<md) ===================== */}
-      <div className="container-x relative z-10 py-7 md:hidden">
+      {/* ===================== CONTENUTO MOBILE (<md) — full screen ===================== */}
+      <div
+        className="container-x relative z-10 flex flex-1 flex-col md:hidden"
+        style={{
+          paddingTop: "calc(64px + env(safe-area-inset-top) + 0.75rem)",
+          paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)",
+        }}
+      >
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="max-w-xl"
+          className="flex flex-1 flex-col justify-between gap-6 [@media(max-height:700px)]:gap-4"
         >
-          {/* Badge */}
+          {/* TOP — badge */}
           <motion.div
             variants={wordUp}
-            className="inline-flex items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1.5"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1.5"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
             <span className="text-[11px] font-semibold uppercase tracking-wide text-teal-400">
@@ -121,53 +127,56 @@ export default function Hero() {
             </span>
           </motion.div>
 
-          {/* H1 */}
-          <motion.h1
-            variants={wordUp}
-            className="mt-4 font-display font-extrabold normal-case text-white [text-wrap:balance]"
-            style={{ fontSize: "clamp(1.75rem, 7vw, 2.25rem)", lineHeight: 1.12, letterSpacing: "-0.01em" }}
-          >
-            Il benessere della tua casa,{" "}
-            <span className="bg-gradient-to-r from-teal-400 to-teal-500 bg-clip-text text-transparent">
-              impianti che durano
-            </span>
-          </motion.h1>
-
-          {/* Paragrafo */}
-          <motion.p
-            variants={wordUp}
-            className="mt-4 text-[14px] font-normal normal-case text-white/85"
-            style={{ lineHeight: 1.6 }}
-          >
-            {COMPANY.name} di {COMPANY.owner} realizza impianti idraulici, termici
-            e di climatizzazione in tutta la {COMPANY.region}. Affidabilità,
-            efficienza e assistenza continua.
-          </motion.p>
-
-          {/* CTA full width */}
-          <motion.div variants={wordUp} className="mt-6 flex flex-col gap-3">
-            <a
-              href="#contatti"
-              className="flex h-12 w-full items-center justify-center rounded-full bg-teal-500 px-6 text-[15px] font-bold text-night-900 shadow-glow-teal transition-colors active:bg-teal-400"
+          {/* MIDDLE — titolo + paragrafo + CTA */}
+          <div className="max-w-xl">
+            <motion.h1
+              variants={wordUp}
+              className="font-display font-extrabold normal-case text-white [text-wrap:balance]"
+              style={{ fontSize: "clamp(1.75rem, 7vw, 2.25rem)", lineHeight: 1.12, letterSpacing: "-0.01em" }}
             >
-              Richiedi preventivo gratuito
-            </a>
-            <a
-              href={phoneHref}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-teal-400 px-6 text-[15px] font-semibold text-teal-400 transition-colors active:bg-teal-500/10"
-            >
-              <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9}>
-                <path d="M4 5c0 8 7 15 15 15l2-4-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5-4 2Z" strokeLinejoin="round" />
-              </svg>
-              Chiama ora
-            </a>
-          </motion.div>
+              Il benessere della tua casa,{" "}
+              <span className="bg-gradient-to-r from-teal-400 to-teal-500 bg-clip-text text-transparent">
+                impianti che durano
+              </span>
+            </motion.h1>
 
-          {/* Benefici */}
-          <motion.ul variants={wordUp} className="mt-7 space-y-3.5">
+            <motion.p
+              variants={wordUp}
+              className="mt-4 text-[14px] font-normal normal-case text-white/85 [@media(max-height:700px)]:mt-3 [@media(max-height:640px)]:hidden"
+              style={{ lineHeight: 1.6 }}
+            >
+              {COMPANY.name} di {COMPANY.owner} realizza impianti idraulici, termici
+              e di climatizzazione in tutta la {COMPANY.region}. Affidabilità,
+              efficienza e assistenza continua.
+            </motion.p>
+
+            <motion.div
+              variants={wordUp}
+              className="mt-6 flex flex-col gap-3 [@media(max-height:700px)]:mt-4 [@media(max-height:700px)]:gap-2.5"
+            >
+              <a
+                href="#contatti"
+                className="flex h-12 w-full items-center justify-center rounded-full bg-teal-500 px-6 text-[15px] font-bold text-night-900 shadow-glow-teal transition-colors active:bg-teal-400"
+              >
+                Richiedi preventivo gratuito
+              </a>
+              <a
+                href={phoneHref}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-teal-400 px-6 text-[15px] font-semibold text-teal-400 transition-colors active:bg-teal-500/10"
+              >
+                <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9}>
+                  <path d="M4 5c0 8 7 15 15 15l2-4-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5-4 2Z" strokeLinejoin="round" />
+                </svg>
+                Chiama ora
+              </a>
+            </motion.div>
+          </div>
+
+          {/* BOTTOM — benefici */}
+          <motion.ul variants={wordUp} className="space-y-3 [@media(max-height:700px)]:space-y-2">
             {MOBILE_POINTS.map((p) => (
               <li key={p.label} className="flex items-center gap-3 text-white/90">
-                <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[9px] bg-teal-500/[0.16] text-teal-400">
+                <span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-[9px] bg-teal-500/[0.16] text-teal-400">
                   <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9}>
                     {p.icon}
                   </svg>
@@ -177,6 +186,26 @@ export default function Hero() {
             ))}
           </motion.ul>
         </motion.div>
+
+        {/* Chevron scroll (mobile) -> #storia */}
+        <motion.a
+          href="#storia"
+          aria-label="Scorri verso il basso"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1, duration: 0.8 }}
+          className="mx-auto mt-3 flex h-9 w-9 items-center justify-center text-white/55"
+        >
+          <svg
+            className="h-6 w-6 animate-bounce-down motion-reduce:animate-none"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+          >
+            <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </motion.a>
       </div>
 
       {/* ===================== CONTENUTO DESKTOP (>=md) — invariato ===================== */}

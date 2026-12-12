@@ -18,7 +18,7 @@ export default function LegalPage({
       <header className="glass-dark sticky top-0 z-50 border-b border-white/10">
         <div className="container-x flex h-[76px] items-center justify-between">
           <Link href="/" aria-label={`${COMPANY.name} — home`}>
-            <Logo navbar className="h-[56px] w-auto" />
+            <Logo iconClassName="h-12 w-auto" wordmarkClassName="text-base" subtitleClassName="text-[10px]" />
           </Link>
           <Link
             href="/"

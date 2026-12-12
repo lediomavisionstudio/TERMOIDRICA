@@ -43,7 +43,11 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <Logo navbar className="h-[54px] w-auto md:h-[52px] lg:h-[88px]" />
+          <Logo
+            iconClassName="h-12 w-auto lg:h-14"
+            wordmarkClassName="text-[15px] lg:text-xl"
+            subtitleClassName="text-[10px] lg:text-[11px]"
+          />
         </motion.a>
 
         <ul className="hidden items-center gap-9 lg:flex">

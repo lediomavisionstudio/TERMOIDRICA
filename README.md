@@ -63,7 +63,7 @@ lib/
 - **Colori**: `tailwind.config.ts` → `colors`.
 - **Immagini galleria**: ora usano Unsplash come placeholder. Sostituisci gli URL in `GALLERY` con le foto reali dei lavori (anche file locali in `/public`).
 - **Mappa**: nel `Footer` c'è un embed OpenStreetMap generico su Bari — aggiorna le coordinate (`bbox`) o incolla un embed di Google Maps.
-- **Form preventivo**: ora apre il client email (`mailto`). Per invii reali, collega una API route o un servizio tipo Formspree/Resend in `components/CTA.tsx`.
+- **Form preventivo**: inviato via [Web3Forms](https://web3forms.com) direttamente dal browser (nessun backend). L'access key è pubblica ed è in `components/CTA.tsx`. Le richieste arrivano via email all'indirizzo configurato nella dashboard Web3Forms.
 
 ## Note tecniche
 

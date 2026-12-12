@@ -9,45 +9,37 @@ import MapEmbed from "./MapEmbed";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+// Access key pubblica Web3Forms (lato client per design, nessun backend).
+const WEB3FORMS_KEY = "723cf75c-0f3f-4978-b411-aceacecd9e47";
+const telHref = `tel:${COMPANY.phone.replace(/\s/g, "")}`;
+
 export default function CTA() {
   const [status, setStatus] = useState<Status>("idle");
-  const [errorMsg, setErrorMsg] = useState("");
 
-  // Invia la richiesta alla API route /api/preventivo (Resend).
+  // Invia la richiesta a Web3Forms via FormData (nessun backend, nessun redirect).
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "sending") return; // evita doppi invii
     setStatus("sending");
-    setErrorMsg("");
 
-    const form = new FormData(e.currentTarget);
-    const payload = {
-      nome: String(form.get("name") ?? ""),
-      telefono: String(form.get("phone") ?? ""),
-      email: String(form.get("email") ?? ""),
-      servizio: String(form.get("service") ?? ""),
-      messaggio: String(form.get("message") ?? ""),
-    };
+    const formEl = e.currentTarget;
+    const data = new FormData(formEl);
 
     try {
-      const res = await fetch("/api/preventivo", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: data,
       });
-      const data = await res.json().catch(() => ({ ok: false }));
+      const json = await res.json().catch(() => ({ success: false }));
 
-      if (res.ok && data.ok) {
+      if (res.ok && json.success) {
         setStatus("sent");
+        formEl.reset();
       } else {
         setStatus("error");
-        setErrorMsg(
-          data?.error ||
-            "Invio non riuscito. Riprova o contattaci al telefono."
-        );
       }
     } catch {
       setStatus("error");
-      setErrorMsg("Problema di connessione. Riprova più tardi.");
     }
   };
 
@@ -84,6 +76,8 @@ export default function CTA() {
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
+                role="status"
+                aria-live="polite"
                 className="flex h-full flex-col items-center justify-center rounded-2xl border border-line bg-white p-10 text-center shadow-soft"
               >
                 <motion.span
@@ -96,10 +90,10 @@ export default function CTA() {
                     <path d="m5 12 5 5 9-10" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </motion.span>
-                <h3 className="mt-5 text-xl text-ink">Richiesta inviata!</h3>
+                <h3 className="mt-5 text-xl text-ink">Richiesta inviata</h3>
                 <p className="mt-2 text-sm text-ink-500">
-                  Grazie, ti ricontattiamo entro 24 ore. Per urgenze puoi
-                  chiamarci allo {COMPANY.phone}.
+                  Ti ricontattiamo entro 24 ore. Per urgenze puoi chiamarci allo{" "}
+                  {COMPANY.phone}.
                 </p>
               </motion.div>
             ) : (
@@ -111,6 +105,20 @@ export default function CTA() {
                 onSubmit={onSubmit}
                 className="rounded-2xl border border-line bg-white p-7 shadow-soft sm:p-8"
               >
+                {/* Campi tecnici Web3Forms */}
+                <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+                <input type="hidden" name="subject" value="Nuova richiesta di preventivo dal sito" />
+                <input type="hidden" name="from_name" value="Termoidrica GS - Sito web" />
+                {/* Honeypot anti-spam: invisibile e non compilabile dall'utente */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ display: "none" }}
+                />
+
                 <div className="grid gap-6 sm:grid-cols-2">
                   <Field label="Nome e cognome" name="name" required />
                   <Field label="Telefono" name="phone" type="tel" required />
@@ -173,12 +181,18 @@ export default function CTA() {
                     richiesta.
                   </span>
                 </label>
-                {status === "error" && (
-                  <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
-                    {errorMsg}
-                  </p>
-                )}
-                <button type="submit" disabled={status === "sending"} className="btn-fire mt-6 w-full disabled:opacity-60">
+                <div aria-live="polite">
+                  {status === "error" && (
+                    <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">
+                      Invio non riuscito. Riprova o chiamaci al{" "}
+                      <a href={telHref} className="font-semibold underline underline-offset-2">
+                        {COMPANY.phone}
+                      </a>
+                      .
+                    </p>
+                  )}
+                </div>
+                <button type="submit" disabled={status === "sending"} aria-busy={status === "sending"} className="btn-fire mt-6 w-full disabled:opacity-60">
                   {status === "sending" ? (
                     <>
                       <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">

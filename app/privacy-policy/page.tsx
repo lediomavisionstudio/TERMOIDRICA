@@ -94,8 +94,8 @@ export default function PrivacyPolicyPage() {
           sicurezza del sito (piattaforma Cloudflare Pages).
         </li>
         <li>
-          <strong>Resend (Plus Five Five, Inc.)</strong> — servizio di invio
-          delle email generate dal modulo di richiesta preventivo.
+          <strong>Web3Forms</strong> — servizio che inoltra via email le
+          richieste inviate tramite il modulo di preventivo.
         </li>
         <li>
           <strong>OpenStreetMap Foundation</strong> — mappa della sede,
@@ -105,8 +105,9 @@ export default function PrivacyPolicyPage() {
 
       <h2>6. Trasferimento dei dati extra-UE</h2>
       <p>
-        Alcuni dei fornitori sopra indicati (in particolare Cloudflare e Resend)
-        hanno sede negli Stati Uniti e possono trattare i dati su server situati
+        Alcuni dei fornitori sopra indicati (in particolare Cloudflare e
+        Web3Forms) hanno sede negli Stati Uniti e possono trattare i dati su
+        server situati
         fuori dall&apos;Unione Europea. In tali casi il trasferimento avviene nel
         rispetto degli artt. 44 e seguenti del GDPR, mediante garanzie adeguate
         quali le Clausole Contrattuali Standard (SCC) approvate dalla Commissione
@@ -132,7 +133,7 @@ export default function PrivacyPolicyPage() {
         <li>accedere ai tuoi dati personali e ottenerne copia;</li>
         <li>chiederne la rettifica o l&apos;aggiornamento;</li>
         <li>chiederne la cancellazione (&ldquo;diritto all&apos;oblio&rdquo;);</li>
-        <li>limitare od opporti al trattamento;</li>
+        <li>limitare od opporsi al trattamento;</li>
         <li>richiedere la portabilità dei dati;</li>
         <li>
           revocare il consenso in qualsiasi momento, senza pregiudicare la

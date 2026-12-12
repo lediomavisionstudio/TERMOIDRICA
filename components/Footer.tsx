@@ -17,11 +17,7 @@ export default function Footer() {
       <div className="container-x py-16 pt-24">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1.2fr]">
           <div>
-            <Logo
-              iconClassName="h-16 w-auto"
-              wordmarkClassName="text-xl"
-              subtitleClassName="text-[11px]"
-            />
+            <Logo iconClassName="h-16 w-auto" wordmarkClassName="text-2xl" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
               {COMPANY.claim} per privati e aziende in {COMPANY.region}.
               Qualità, efficienza e assistenza continua.

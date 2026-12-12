@@ -39,14 +39,13 @@ export default function Navbar() {
         <motion.a
           href="#top"
           aria-label={`${COMPANY.name} — home`}
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <Logo
             iconClassName="h-12 w-auto lg:h-14"
-            wordmarkClassName="text-[15px] lg:text-xl"
-            subtitleClassName="text-[10px] lg:text-[11px]"
+            wordmarkClassName="text-[17px] lg:text-2xl"
           />
         </motion.a>
 
@@ -86,8 +85,8 @@ export default function Navbar() {
 
         <motion.div
           className="hidden items-center gap-5 lg:flex"
-          initial={{ opacity: 0, x: 12 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
           <a
@@ -132,8 +131,8 @@ export default function Navbar() {
               {NAV_LINKS.map((link, i) => (
                 <motion.li
                   key={link.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0, y: -6 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.06 }}
                 >
                   <a

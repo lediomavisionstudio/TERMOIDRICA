@@ -116,7 +116,7 @@ export default function Hero() {
       <div
         className="container-x relative z-10 flex flex-1 flex-col md:hidden"
         style={{
-          paddingTop: "calc(64px + env(safe-area-inset-top) + 0.75rem)",
+          paddingTop: "calc(80px + env(safe-area-inset-top) + 0.75rem)",
           paddingBottom: "calc(env(safe-area-inset-bottom) + 1rem)",
         }}
       >

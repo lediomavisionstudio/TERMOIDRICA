@@ -35,14 +35,22 @@ export default function Navbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="container-x flex h-[72px] items-center justify-between lg:h-[100px]">
-        {/* Nessuna animazione di opacity/transform sul logo: resta nitido */}
+      <nav className="container-x flex h-20 items-center justify-between lg:h-[88px]">
+        {/* Nessuna animazione di opacity/transform sul logo: resta nitido.
+            Allo scroll il logo si riduce ~17% con transizione morbida. */}
         <a
           href="#top"
           aria-label={`${COMPANY.name} — home`}
           className="inline-flex shrink-0 items-center"
         >
-          <Logo className="h-14 w-auto lg:h-16" priority />
+          <Logo
+            className={`h-auto transition-[width] duration-300 ${
+              scrolled
+                ? "w-[180px] min-[380px]:max-lg:!w-[188px] lg:!w-[240px]"
+                : "w-[190px] min-[380px]:max-lg:!w-[210px] lg:!w-[290px]"
+            }`}
+            priority
+          />
         </a>
 
         <ul className="hidden items-center gap-6 xl:gap-9 lg:flex">
@@ -87,7 +95,7 @@ export default function Navbar() {
         >
           <a
             href={phoneHref}
-            className="flex items-center gap-2 text-sm font-semibold text-white/90 transition-colors hover:text-teal-400"
+            className="hidden items-center gap-2 text-sm font-semibold text-white/90 transition-colors hover:text-teal-400 min-[1180px]:flex"
           >
             <svg className="h-4 w-4 text-teal-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}>
               <path d="M4 5c0 8 7 15 15 15l2-4-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5-4 2Z" strokeLinejoin="round" />

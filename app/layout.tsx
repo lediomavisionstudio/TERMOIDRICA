@@ -152,8 +152,8 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/assets/logo-termoidrica-gs-168h.webp"
-          imageSrcSet="/assets/logo-termoidrica-gs-112h.webp 1x, /assets/logo-termoidrica-gs-168h.webp 1.5x, /assets/logo-termoidrica-gs-224h.webp 2x"
+          href="/assets/logo-termoidrica-gs-600w.webp"
+          imageSrcSet="/assets/logo-termoidrica-gs-300w.webp 1x, /assets/logo-termoidrica-gs-600w.webp 2x, /assets/logo-termoidrica-gs-900w.webp 3x"
           fetchPriority="high"
         />
       </head>

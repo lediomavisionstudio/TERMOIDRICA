@@ -33,17 +33,22 @@ export const NAV_LINKS = [
 
 export const STORY = {
   intro:
-    "Termoidrica GS nasce dalla passione e dall'esperienza di Gerardo Settanni, con un obiettivo semplice: realizzare impianti affidabili, efficienti e duraturi, trattando ogni casa come se fosse la nostra.",
-  body: "Da oltre vent'anni accompagniamo famiglie e aziende della Puglia nella progettazione, installazione e manutenzione dei loro impianti. Crediamo nel lavoro fatto bene, nei materiali di qualità e in un rapporto diretto e onesto con il cliente: niente sorprese, solo soluzioni che funzionano nel tempo.",
+    "Termoidrica GS è un'azienda di famiglia. Nasce dal lavoro e dall'esperienza del padre di Gerardo Settanni. Dal 2001 è Gerardo a guidarla, portando avanti lo stesso obiettivo: realizzare impianti affidabili, efficienti e duraturi, trattando ogni casa come se fosse la nostra.",
+  body: "Da oltre vent'anni, con Gerardo alla guida, accompagniamo famiglie e aziende della Puglia nella progettazione, installazione e manutenzione dei loro impianti. Il passaggio di testimone da padre a figlio ha mantenuto intatti i valori di sempre: il lavoro fatto bene, i materiali di qualità e un rapporto diretto e onesto con il cliente. Niente sorprese, solo soluzioni che funzionano nel tempo.",
 };
 
 export type Milestone = { year: string; title: string; text: string };
 
 export const MILESTONES: Milestone[] = [
   {
+    year: "Le origini",
+    title: "Le radici",
+    text: "L'attività nasce dal lavoro del padre di Gerardo, idraulico, con i primi impianti per le famiglie del territorio.",
+  },
+  {
     year: "2001",
-    title: "L'inizio",
-    text: "Gerardo avvia l'attività come idraulico, con i primi impianti per le famiglie del territorio.",
+    title: "Il passaggio di consegne",
+    text: "Gerardo prende in mano l'azienda di famiglia e ne continua il lavoro, con la stessa serietà del padre.",
   },
   {
     year: "2010",

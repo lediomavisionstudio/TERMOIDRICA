@@ -111,7 +111,6 @@ const jsonLd = {
     longitude: 16.993,
   },
   areaServed: { "@type": "AdministrativeArea", name: "Puglia" },
-  founder: { "@type": "Person", name: COMPANY.owner },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

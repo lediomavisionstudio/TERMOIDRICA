@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { COMPANY, STORY, MILESTONES, VALUES, type Value } from "@/lib/data";
@@ -59,17 +58,23 @@ export default function About() {
                 className="relative aspect-[4/3] w-full overflow-hidden rounded-[2rem] bg-brand-100 shadow-card"
               >
                 <motion.div style={{ y: imageY }} className="absolute -inset-6">
-                  <Image
-                    src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1100&q=75"
-                    alt="Stretta di mano: fiducia e professionalità Termoidrica GS"
-                    fill
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/assets/gerardo-settanni.webp"
+                    srcSet="/assets/gerardo-settanni-600.webp 600w, /assets/gerardo-settanni-900.webp 900w, /assets/gerardo-settanni.webp 1086w"
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                    width={1086}
+                    height={1448}
+                    loading="lazy"
+                    decoding="async"
+                    alt="Gerardo Settanni, titolare di Termoidrica GS, davanti al furgone aziendale"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{ objectPosition: "center 20%" }}
                   />
                 </motion.div>
               </div>
-              {/* Badge Fondatore in alto a sinistra sull'immagine */}
-              <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-night-900/80 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+              {/* Badge in basso a sinistra: non copre il volto né il logo sul furgone */}
+              <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-night-900/80 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
                 Dal 2001
               </div>
@@ -104,7 +109,7 @@ export default function About() {
                   <div className="font-display text-lg font-semibold text-ink">
                     {COMPANY.owner}
                   </div>
-                  <div className="text-sm text-ink-400">Titolare & fondatore</div>
+                  <div className="text-sm text-ink-400">Titolare</div>
                 </div>
               </div>
             </FadeInSection>
@@ -126,7 +131,7 @@ export default function About() {
               transition={{ duration: 1.1, ease: "easeInOut" }}
               className="absolute left-0 top-5 hidden h-0.5 w-full origin-left bg-gradient-to-r from-fire-500 via-teal-500 to-deep-400 lg:block"
             />
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
               {MILESTONES.map((m, i) => (
                 <FadeInSection key={m.year} delay={i * 0.1}>
                   <div className="relative">

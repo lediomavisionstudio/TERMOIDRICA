@@ -190,8 +190,15 @@ export const GALLERY: Project[] = [
   {
     title: "Rifacimento bagno completo",
     category: "Idraulica",
-    image:
-      "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1200&q=70",
+    image: "/assets/lavoro-bagno-completo.webp",
+    srcSet:
+      "/assets/lavoro-bagno-completo-600.webp 600w, /assets/lavoro-bagno-completo-900.webp 900w, /assets/lavoro-bagno-completo.webp 972w",
+    sizes: "(max-width: 1024px) 50vw, 25vw",
+    width: 972,
+    height: 1296,
+    alt: "Bagno completamente rifatto con doccia in vetro, specchio tondo retroilluminato e mobile sospeso con lavabo",
+    objectPosition: "center 45%",
+    lightboxContain: true,
   },
   {
     title: "Pompa di calore esterna",

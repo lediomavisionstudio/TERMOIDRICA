@@ -35,21 +35,19 @@ export default function Navbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="container-x flex h-16 items-center justify-between md:h-[72px] lg:h-[100px]">
+      <nav className="container-x flex h-[72px] items-center justify-between lg:h-[100px]">
         <motion.a
           href="#top"
           aria-label={`${COMPANY.name} — home`}
+          className="inline-flex shrink-0 items-center"
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <Logo
-            iconClassName="h-12 w-auto lg:h-14"
-            wordmarkClassName="text-[17px] lg:text-2xl"
-          />
+          <Logo className="h-[54px] w-auto lg:h-[60px]" priority />
         </motion.a>
 
-        <ul className="hidden items-center gap-9 lg:flex">
+        <ul className="hidden items-center gap-7 xl:gap-9 lg:flex">
           {NAV_LINKS.map((link, i) => {
             const id = link.href.replace("#", "");
             const isActive = active === id;

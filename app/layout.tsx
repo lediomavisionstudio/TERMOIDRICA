@@ -74,6 +74,14 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 
 export const viewport: Viewport = {
@@ -92,7 +100,7 @@ const jsonLd = {
   description: DESCRIPTION,
   url: SITE_URL,
   image: `${SITE_URL}/og-image.jpg`,
-  logo: `${SITE_URL}/logo.jpg`,
+  logo: `${SITE_URL}/assets/logo-termoidrica-gs-480.png`,
   telephone: COMPANY.phone,
   email: COMPANY.email,
   vatID: COMPANY.piva,
@@ -139,6 +147,17 @@ export default function RootLayout({
       lang="it"
       className={`${inter.variable} ${jakarta.variable} ${spaceGrotesk.variable}`}
     >
+      <head>
+        {/* Preload del logo header: priorità alta per l'LCP, niente lazy-load */}
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/logo-termoidrica-gs-360.webp"
+          imageSrcSet="/assets/logo-termoidrica-gs-240.webp 240w, /assets/logo-termoidrica-gs-360.webp 360w, /assets/logo-termoidrica-gs-480.webp 480w"
+          imageSizes="(max-width: 1024px) 168px, 200px"
+          fetchPriority="high"
+        />
+      </head>
       <body>
         <script
           type="application/ld+json"

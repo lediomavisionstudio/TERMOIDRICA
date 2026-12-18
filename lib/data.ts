@@ -208,8 +208,14 @@ export const GALLERY: Project[] = [
   {
     title: "Nuovo impianto idrico",
     category: "Idraulica",
-    image:
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=70",
+    image: "/assets/impianto-idrico-nuovo.webp",
+    srcSet:
+      "/assets/impianto-idrico-nuovo-600.webp 600w, /assets/impianto-idrico-nuovo-900.webp 900w, /assets/impianto-idrico-nuovo.webp 1200w",
+    sizes: "(max-width: 1024px) 50vw, 25vw",
+    width: 1200,
+    height: 800,
+    alt: "Nuovo impianto idrico con tubazioni e collettori in rame installati a parete",
+    objectPosition: "center",
   },
 ];
 

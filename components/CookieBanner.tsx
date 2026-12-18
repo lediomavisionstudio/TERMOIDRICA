@@ -61,7 +61,8 @@ export default function CookieBanner() {
             {!manage ? (
               <>
                 <p className="text-[13px] leading-snug text-ink-700">
-                  Usiamo cookie tecnici e, con il tuo consenso, statistici.{" "}
+                  Usiamo cookie tecnici e, con il tuo consenso, contenuti di
+                  terze parti (mappa).{" "}
                   <a
                     href="/cookie-policy"
                     className="font-semibold text-teal-600 underline underline-offset-2 hover:text-teal-700"
@@ -100,8 +101,8 @@ export default function CookieBanner() {
                     Preferenze cookie
                   </h2>
                   <p className="mt-1 text-[13px] leading-snug text-ink-500">
-                    I cookie tecnici sono sempre attivi. Scegli se attivare quelli
-                    statistici e di terze parti (es. mappa).
+                    I cookie tecnici sono sempre attivi. Scegli se abilitare i
+                    contenuti di terze parti (es. mappa OpenStreetMap).
                   </p>
                 </div>
 
@@ -119,10 +120,10 @@ export default function CookieBanner() {
                   <label className="flex cursor-pointer items-center justify-between rounded-xl border border-line px-4 py-3">
                     <div>
                       <div className="text-sm font-semibold text-ink">
-                        Statistici / terze parti
+                        Terze parti (mappa)
                       </div>
                       <div className="text-xs text-ink-400">
-                        Statistiche di visita, mappa. Opzionali.
+                        Mappa OpenStreetMap. Opzionale.
                       </div>
                     </div>
                     <input

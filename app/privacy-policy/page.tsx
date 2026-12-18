@@ -5,32 +5,26 @@ import { COMPANY } from "@/lib/data";
 export const metadata: Metadata = {
   title: `Privacy Policy — ${COMPANY.name}`,
   description:
-    "Informativa sul trattamento dei dati personali ai sensi del Regolamento UE 2016/679 (GDPR).",
+    "Informativa sul trattamento dei dati personali ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR).",
   alternates: { canonical: "/privacy-policy" },
 };
 
 export default function PrivacyPolicyPage() {
   const mail = COMPANY.email;
   return (
-    <LegalPage title="Privacy Policy" updated="12 dicembre 2026">
-      <p>
-        La presente informativa descrive le modalità di trattamento dei dati
-        personali degli utenti che consultano il sito e utilizzano i servizi
-        offerti da <strong>{COMPANY.name} di {COMPANY.owner}</strong>, ai sensi
-        del Regolamento (UE) 2016/679 (&ldquo;GDPR&rdquo;) e del D.Lgs.
-        196/2003 come modificato dal D.Lgs. 101/2018.
-      </p>
-
+    <LegalPage
+      title="Privacy Policy"
+      subtitle="Informativa ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR)."
+      updated="18 dicembre 2026"
+    >
       <h2>1. Titolare del trattamento</h2>
       <p>
         Il Titolare del trattamento è{" "}
-        <strong>{COMPANY.name} di {COMPANY.owner}</strong>.
+        <strong>{COMPANY.name} di {COMPANY.owner}</strong>, ditta individuale.
       </p>
       <ul>
-        <li>Sede: {COMPANY.address}</li>
+        <li>Sede: Via Torre a Mare 26/28, 70016 Noicattaro (BA)</li>
         <li>Partita IVA: {COMPANY.piva}</li>
-        <li>REA: [DA COMPILARE]</li>
-        <li>PEC: [DA COMPILARE]</li>
         <li>
           Email: <a href={`mailto:${mail}`}>{mail}</a>
         </li>
@@ -39,138 +33,163 @@ export default function PrivacyPolicyPage() {
           <a href={`tel:${COMPANY.phone.replace(/\s/g, "")}`}>{COMPANY.phone}</a>
         </li>
       </ul>
+      <p>
+        Non è stato nominato un Responsabile della protezione dei dati (DPO)
+        perché non obbligatorio. Per ogni richiesta puoi scrivere ai recapiti
+        indicati.
+      </p>
 
-      <h2>2. Tipologie di dati raccolti</h2>
-      <p>Il sito raccoglie le seguenti categorie di dati personali:</p>
+      <h2>2. Dati trattati</h2>
+      <p>
+        <strong>a) Dati forniti volontariamente tramite il modulo:</strong> nome
+        e cognome, telefono, email, servizio di interesse, contenuto del
+        messaggio. Se contatti il Titolare via telefono, email o WhatsApp, i dati
+        che comunichi in quel modo.
+      </p>
+      <p>
+        <strong>b) Dati di navigazione:</strong> indirizzo IP, tipo di browser e
+        sistema operativo, data e ora di accesso, pagine richieste. Sono
+        registrati automaticamente dai sistemi dell&apos;hosting per il
+        funzionamento e la sicurezza del sito.
+      </p>
+      <p>
+        Non sono raccolti dati particolari (art. 9 GDPR). Ti chiediamo di non
+        inserirli nel messaggio.
+      </p>
+
+      <h2>3. Finalità e basi giuridiche</h2>
       <ul>
         <li>
-          <strong>Dati forniti volontariamente</strong> tramite il modulo di
-          richiesta preventivo: nome e cognome, numero di telefono, indirizzo
-          email, tipologia di servizio di interesse ed eventuali informazioni
-          contenute nel messaggio.
+          Rispondere alle richieste di preventivo e contatto e dare seguito a
+          misure precontrattuali o al contratto: <strong>art. 6.1.b GDPR</strong>.
         </li>
         <li>
-          <strong>Dati di navigazione</strong>: indirizzi IP, tipo di browser,
-          sistema operativo, data e orario di accesso, raccolti automaticamente
-          dai sistemi informatici per il funzionamento e la sicurezza del sito.
+          Obblighi di legge, contabili e fiscali: <strong>art. 6.1.c</strong>.
+        </li>
+        <li>
+          Sicurezza e corretto funzionamento del sito, prevenzione di abusi:
+          legittimo interesse del Titolare, <strong>art. 6.1.f</strong>. Questo
+          interesse è tecnico e non incide in modo sproporzionato sui tuoi
+          diritti.
+        </li>
+        <li>
+          Caricamento della mappa di terze parti (OpenStreetMap): consenso,{" "}
+          <strong>art. 6.1.a</strong>, che puoi revocare in ogni momento.
         </li>
       </ul>
-
-      <h2>3. Finalità e base giuridica del trattamento</h2>
-      <ul>
-        <li>
-          Rispondere alle richieste di preventivo o di contatto e fornire i
-          servizi richiesti — base giuridica: esecuzione di misure
-          precontrattuali e contrattuali (art. 6.1.b GDPR).
-        </li>
-        <li>
-          Garantire il corretto funzionamento, la sicurezza e la manutenzione
-          del sito — base giuridica: legittimo interesse del Titolare (art.
-          6.1.f GDPR).
-        </li>
-        <li>
-          Adempiere a obblighi di legge, contabili e fiscali — base giuridica:
-          obbligo legale (art. 6.1.c GDPR).
-        </li>
-      </ul>
-
-      <h2>4. Modalità di trattamento</h2>
       <p>
-        I dati sono trattati con strumenti informatici e telematici, con
-        misure di sicurezza adeguate a garantirne la riservatezza e a
-        prevenire accessi non autorizzati, perdita o distruzione. Il
-        trattamento è effettuato dal Titolare e da soggetti autorizzati.
+        Il Titolare non usa i dati per marketing, newsletter o profilazione.
       </p>
 
-      <h2>5. Destinatari dei dati</h2>
+      <h2>4. Conferimento dei dati</h2>
       <p>
-        I dati non sono diffusi né ceduti a terzi per finalità di marketing.
-        Possono essere trattati dai seguenti fornitori di servizi tecnici, che
-        agiscono in qualità di Responsabili del trattamento (art. 28 GDPR):
+        Nome, telefono o email e il messaggio sono necessari per rispondere alla
+        richiesta. Senza di essi non possiamo darti riscontro. Non è obbligatorio
+        compilare il modulo: puoi anche contattarci per telefono.
+      </p>
+
+      <h2>5. Modalità del trattamento</h2>
+      <p>
+        Strumenti informatici e telematici, con misure di sicurezza adeguate. Il
+        trattamento è effettuato dal Titolare e da persone autorizzate.
+      </p>
+
+      <h2>6. Destinatari</h2>
+      <p>
+        I dati non sono diffusi né venduti. Possono essere trattati da fornitori
+        tecnici che agiscono come responsabili del trattamento (art. 28 GDPR):
       </p>
       <ul>
         <li>
-          <strong>Cloudflare, Inc.</strong> — hosting, distribuzione (CDN) e
-          sicurezza del sito (piattaforma Cloudflare Pages).
+          <strong>Cloudflare, Inc.</strong>: hosting e CDN del sito (Cloudflare
+          Pages).
         </li>
         <li>
-          <strong>Web3Forms</strong> — servizio che inoltra via email le
-          richieste inviate tramite il modulo di preventivo.
+          <strong>Web3Forms</strong>: inoltro delle richieste del modulo via
+          email.
         </li>
         <li>
-          <strong>OpenStreetMap Foundation</strong> — mappa della sede,
-          caricata esclusivamente previo consenso dell&apos;utente.
+          <strong>Google Ireland Limited</strong> (servizio Gmail): ricezione e
+          archiviazione delle email.
+        </li>
+        <li>
+          <strong>OpenStreetMap Foundation</strong>: solo se carichi la mappa.
         </li>
       </ul>
-
-      <h2>6. Trasferimento dei dati extra-UE</h2>
       <p>
-        Alcuni dei fornitori sopra indicati (in particolare Cloudflare e
-        Web3Forms) hanno sede negli Stati Uniti e possono trattare i dati su
-        server situati
-        fuori dall&apos;Unione Europea. In tali casi il trasferimento avviene nel
-        rispetto degli artt. 44 e seguenti del GDPR, mediante garanzie adeguate
-        quali le Clausole Contrattuali Standard (SCC) approvate dalla Commissione
-        Europea ed eventuale adesione del fornitore al Data Privacy Framework
-        UE-USA.
+        Possono ricevere i dati anche consulenti (commercialista, consulente
+        informatico) vincolati a riservatezza.
+      </p>
+      <p>
+        Il sito contiene link a servizi esterni (WhatsApp, Instagram, Facebook):
+        se li apri, il trattamento è regolato dalle informative di quei servizi,
+        di cui il Titolare non è responsabile.
       </p>
 
-      <h2>7. Periodo di conservazione</h2>
+      <h2>7. Trasferimenti fuori dallo Spazio Economico Europeo</h2>
       <p>
-        I dati forniti tramite il modulo di contatto sono conservati per il
-        tempo necessario a gestire la richiesta e, in caso di avvio di un
-        rapporto contrattuale, per il periodo previsto dagli obblighi di legge
-        (di norma 10 anni per i documenti contabili e fiscali). I dati di
-        navigazione sono conservati per il tempo strettamente necessario.
+        Alcuni fornitori (Cloudflare, Web3Forms, Google) possono trattare dati
+        negli Stati Uniti. Il trasferimento avviene con le garanzie del Capo V
+        del GDPR: decisione di adeguatezza (Data Privacy Framework UE-USA), ove il
+        fornitore vi aderisce, oppure Clausole Contrattuali Standard.
       </p>
 
-      <h2>8. Diritti dell&apos;interessato</h2>
-      <p>
-        In qualità di interessato, ai sensi degli artt. 15–22 del GDPR, hai
-        diritto di:
-      </p>
+      <h2>8. Conservazione</h2>
       <ul>
-        <li>accedere ai tuoi dati personali e ottenerne copia;</li>
-        <li>chiederne la rettifica o l&apos;aggiornamento;</li>
-        <li>chiederne la cancellazione (&ldquo;diritto all&apos;oblio&rdquo;);</li>
-        <li>limitare od opporsi al trattamento;</li>
-        <li>richiedere la portabilità dei dati;</li>
         <li>
-          revocare il consenso in qualsiasi momento, senza pregiudicare la
-          liceità del trattamento effettuato prima della revoca.
+          Richieste di preventivo senza seguito: 12 mesi dal contatto, poi
+          cancellate.
         </li>
+        <li>
+          Se nasce un rapporto contrattuale: per la durata del rapporto e poi 10
+          anni per i documenti contabili e fiscali.
+        </li>
+        <li>
+          Dati di navigazione: per il tempo strettamente necessario a sicurezza e
+          funzionamento, secondo le impostazioni del fornitore di hosting.
+        </li>
+        <li>Preferenze cookie: 6 mesi.</li>
       </ul>
 
-      <h2>9. Come esercitare i diritti e reclami</h2>
+      <h2>9. I tuoi diritti</h2>
       <p>
-        Puoi esercitare i tuoi diritti scrivendo a{" "}
-        <a href={`mailto:${mail}`}>{mail}</a>. Hai inoltre il diritto di
-        proporre reclamo all&apos;Autorità Garante per la protezione dei dati
-        personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>).
+        Puoi chiedere l&apos;accesso (art. 15), la rettifica (16), la
+        cancellazione (17), la limitazione (18), la portabilità (20), e puoi
+        opporti al trattamento (21). Puoi revocare in qualsiasi momento il
+        consenso dato (art. 7.3), senza pregiudicare i trattamenti già avvenuti.
+        Per esercitarli scrivi a <a href={`mailto:${mail}`}>{mail}</a>.
+        Rispondiamo entro un mese. Hai anche il diritto di proporre reclamo al
+        Garante per la protezione dei dati personali (
+        <a
+          href="https://www.garanteprivacy.it"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          www.garanteprivacy.it
+        </a>
+        ).
       </p>
 
       <h2>10. Processi decisionali automatizzati</h2>
       <p>
-        Il Titolare non adotta processi decisionali automatizzati, inclusa la
-        profilazione, ai sensi dell&apos;art. 22 del GDPR. I dati non sono
-        utilizzati per attività di marketing o di profilazione.
+        Non esistono processi decisionali automatizzati né profilazione.
       </p>
 
-      <h2>11. Consenso tramite il modulo di contatto</h2>
+      <h2>11. Minori</h2>
       <p>
-        Prima dell&apos;invio del modulo di richiesta preventivo è richiesta la
-        presa visione della presente informativa tramite apposita casella di
-        conferma. Il conferimento dei dati contrassegnati come obbligatori è
-        necessario per dare seguito alla richiesta; il mancato conferimento rende
-        impossibile fornire il riscontro richiesto. Per i cookie si rimanda alla{" "}
-        <a href="/cookie-policy">Cookie Policy</a>.
+        Il sito non è rivolto a minori di 14 anni. Non raccogliamo
+        consapevolmente dati di minori.
       </p>
 
-      <h2>12. Modifiche alla presente informativa</h2>
+      <h2>12. Cookie</h2>
       <p>
-        Il Titolare si riserva di aggiornare la presente informativa. Le
-        eventuali modifiche saranno pubblicate su questa pagina con la relativa
-        data di aggiornamento.
+        Vedi la <a href="/cookie-policy">Cookie Policy</a>.
+      </p>
+
+      <h2>13. Modifiche</h2>
+      <p>
+        Eventuali aggiornamenti saranno pubblicati su questa pagina con la nuova
+        data.
       </p>
     </LegalPage>
   );

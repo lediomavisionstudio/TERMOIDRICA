@@ -177,8 +177,8 @@ export default function CTA() {
                     >
                       Privacy Policy
                     </a>{" "}
-                    e acconsento al trattamento dei miei dati per rispondere alla
-                    richiesta.
+                    e acconsento al trattamento dei miei dati per essere
+                    ricontattato.
                   </span>
                 </label>
                 <div aria-live="polite">

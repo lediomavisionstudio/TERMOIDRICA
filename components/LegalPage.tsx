@@ -6,10 +6,12 @@ import { COMPANY } from "@/lib/data";
 /** Layout per le pagine legali (Privacy, Cookie): header scuro + contenuto + footer. */
 export default function LegalPage({
   title,
+  subtitle,
   updated,
   children,
 }: {
   title: string;
+  subtitle?: string;
   updated: string;
   children: React.ReactNode;
 }) {
@@ -37,6 +39,11 @@ export default function LegalPage({
           <div className="mx-auto max-w-3xl">
             <span className="section-eyebrow">Informativa</span>
             <h1 className="mt-4 text-3xl text-ink sm:text-4xl">{title}</h1>
+            {subtitle && (
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-500">
+                {subtitle}
+              </p>
+            )}
             <p className="mt-3 text-sm text-ink-400">
               Ultimo aggiornamento: {updated}
             </p>

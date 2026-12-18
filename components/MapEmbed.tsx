@@ -45,8 +45,8 @@ export default function MapEmbed() {
         <path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
       </svg>
       <p className="max-w-xs text-xs leading-relaxed text-ink-500">
-        La mappa è fornita da OpenStreetMap (terza parte). Caricandola accetti i
-        cookie statistici / di terze parti.
+        La mappa è un contenuto di terze parti (OpenStreetMap). Caricandola, il
+        tuo indirizzo IP viene trasmesso a OpenStreetMap Foundation.
       </p>
       <button
         type="button"

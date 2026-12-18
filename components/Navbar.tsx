@@ -36,19 +36,15 @@ export default function Navbar() {
       }`}
     >
       <nav className="container-x flex h-20 items-center justify-between lg:h-[88px]">
-        {/* Nessuna animazione di opacity/transform sul logo: resta nitido.
-            Allo scroll il logo si riduce ~17% con transizione morbida. */}
+        {/* Logo di dimensione FISSA: nessuna variazione allo scroll, nessuna
+            animazione di opacity/transform. Resta nitido e stabile. */}
         <a
           href="#top"
           aria-label={`${COMPANY.name} — home`}
           className="inline-flex shrink-0 items-center"
         >
           <Logo
-            className={`h-auto transition-[width] duration-300 ${
-              scrolled
-                ? "w-[180px] min-[380px]:max-lg:!w-[188px] lg:!w-[240px]"
-                : "w-[190px] min-[380px]:max-lg:!w-[210px] lg:!w-[290px]"
-            }`}
+            className="h-auto w-[190px] min-[380px]:max-lg:!w-[210px] lg:!w-[290px]"
             priority
           />
         </a>

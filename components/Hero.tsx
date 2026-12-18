@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { COMPANY } from "@/lib/data";
 
 const POINTS = [
@@ -42,45 +41,32 @@ const container = {
   hidden: {},
   show: { transition: { staggerChildren: 0.08, delayChildren: 0.2 } },
 };
-const wordUp = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-};
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  // Parallax: lo sfondo scorre più lento del contenuto
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1.2]);
+  const reduce = useReducedMotion();
 
-  // Il parallax (trasformazioni legate allo scroll) è costoso su mobile e causa
-  // lag: lo attiviamo solo da desktop (>=768px). Su mobile l'hero resta statico.
-  const [parallax, setParallax] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setParallax(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
+  // Reveal d'ingresso: eseguito UNA sola volta al mount (animate="show"),
+  // mai riattivato allo scroll. Solo opacity + un piccolo translateY.
+  // Con prefers-reduced-motion: nessuno spostamento.
+  const wordUp = {
+    hidden: { opacity: 0, y: reduce ? 0 : 14 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: reduce ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] },
+    },
+  };
 
   const phoneHref = `tel:${COMPANY.phone.replace(/\s/g, "")}`;
 
   return (
     <section
       id="top"
-      ref={ref}
       className="relative flex flex-col overflow-hidden bg-night-900 min-h-screen supports-[height:100svh]:min-h-[100svh] md:min-h-0 md:items-start md:py-40 lg:py-48 lg:pt-[100px]"
     >
-      {/* Sfondo con parallax (solo desktop) */}
-      <motion.div
-        style={parallax ? { y: bgY, scale: bgScale } : undefined}
-        className="absolute inset-0"
-      >
+      {/* Sfondo FISSO: nessun parallax, nessuno zoom, nessuna trasformazione.
+          Dimensione e posizione costanti in ogni momento. */}
+      <div className="absolute inset-0">
         <Image
           src="/hero-impianto.webp"
           alt="Impianto termoidraulico Termoidrica GS: caldaia, pompa di calore e collettori in rame"
@@ -89,7 +75,7 @@ export default function Hero() {
           className="object-cover object-[70%_60%] md:object-center"
           priority
         />
-      </motion.div>
+      </div>
 
       {/* Overlay: scuro a sinistra + gradiente dal basso (night) verso trasparente.
           Su mobile (<md) e' rinforzato per garantire il contrasto WCAG AA del testo,

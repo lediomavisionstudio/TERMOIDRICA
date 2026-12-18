@@ -2,11 +2,15 @@
 
 /**
  * Logo ufficiale Termoidrica GS (immagine del cliente, non ridisegnata):
- * simbolo + "TERMOIDRICA GS" + "di Settanni Gerardo".
- * Rapporto 3:1, sfondo trasparente. Dimensiona con `className` (es. altezza).
+ * simbolo + "TERMOIDRICA GS" + "di Settanni Gerardo". Rapporto 3:1, sfondo
+ * trasparente (controforme incluse). Dimensiona con `className` (altezza).
+ *
+ * Sorgenti WebP lossless ad alta densità (112/168/224px di altezza) servite con
+ * descrittori di densità: il browser carica la versione adatta al DPR dello
+ * schermo, così il logo resta nitido anche su display retina.
  */
 export default function Logo({
-  className = "h-14 w-auto",
+  className = "h-16 w-auto",
   priority = false,
 }: {
   className?: string;
@@ -19,11 +23,10 @@ export default function Logo({
 
   return (
     <img
-      src="/assets/logo-termoidrica-gs-360.webp"
-      srcSet="/assets/logo-termoidrica-gs-240.webp 240w, /assets/logo-termoidrica-gs-360.webp 360w, /assets/logo-termoidrica-gs-480.webp 480w"
-      sizes="(max-width: 1024px) 168px, 200px"
-      width={480}
-      height={160}
+      src="/assets/logo-termoidrica-gs-168h.webp"
+      srcSet="/assets/logo-termoidrica-gs-112h.webp 1x, /assets/logo-termoidrica-gs-168h.webp 1.5x, /assets/logo-termoidrica-gs-224h.webp 2x"
+      width={192}
+      height={64}
       alt="Termoidrica GS di Settanni Gerardo"
       className={`${className} object-contain`}
       {...loadProps}

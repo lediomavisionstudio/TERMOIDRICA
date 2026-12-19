@@ -73,11 +73,6 @@ export default function About() {
                   />
                 </motion.div>
               </div>
-              {/* Badge in basso a sinistra: non copre il volto né il logo sul furgone */}
-              <div className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-night-900/80 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                Dal 2001
-              </div>
               <div className="absolute -bottom-6 right-6 rounded-2xl bg-fire-gradient px-6 py-5 text-white shadow-glow-fire">
                 <div className="font-number text-4xl font-bold leading-none">20+</div>
                 <div className="mt-1 text-sm text-white/90">anni al tuo fianco</div>

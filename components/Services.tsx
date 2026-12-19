@@ -104,7 +104,7 @@ export default function Services() {
         <div className="mt-10 flex justify-center sm:mt-12">
           <a
             href="#contatti"
-            className="inline-flex h-12 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-teal-500 px-7 text-[15px] font-bold text-night-900 shadow-glow-teal transition-colors hover:bg-teal-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 sm:w-auto"
+            className="inline-flex h-12 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-fire-gradient px-7 text-[15px] font-bold text-white shadow-glow-fire transition-transform hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fire-500 focus-visible:ring-offset-2 sm:w-auto"
           >
             Richiedi preventivo gratuito
             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>

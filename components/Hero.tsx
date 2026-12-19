@@ -112,16 +112,9 @@ export default function Hero() {
           animate="show"
           className="flex flex-1 flex-col justify-between gap-6 [@media(max-height:700px)]:gap-4"
         >
-          {/* TOP — badge */}
-          <motion.div
-            variants={wordUp}
-            className="inline-flex w-fit items-center gap-2 rounded-full bg-teal-500/15 px-3 py-1.5"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-teal-400">
-              Dal 2001 in Puglia
-            </span>
-          </motion.div>
+          {/* TOP — spaziatore: mantiene il titolo centrato verticalmente
+              (il badge "Dal 2001 in Puglia" è stato rimosso) */}
+          <div aria-hidden />
 
           {/* MIDDLE — titolo + paragrafo + CTA */}
           <div className="max-w-xl">
@@ -157,7 +150,7 @@ export default function Hero() {
             >
               <a
                 href="#contatti"
-                className="flex h-12 w-full items-center justify-center rounded-full bg-teal-500 px-6 text-[15px] font-bold text-night-900 shadow-glow-teal transition-colors active:bg-teal-400"
+                className="flex h-12 w-full items-center justify-center rounded-full bg-fire-gradient px-6 text-[15px] font-bold text-white shadow-glow-fire transition-transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 Richiedi preventivo gratuito
               </a>

@@ -102,7 +102,7 @@ const config: Config = {
         "glow-teal": "0 10px 40px -8px rgba(0,212,170,0.45)",
       },
       backgroundImage: {
-        "fire-gradient": "linear-gradient(135deg, #FF6B35 0%, #ff854f 100%)",
+        "fire-gradient": "linear-gradient(135deg, #D8491A 0%, #F15E2A 100%)",
         "teal-gradient": "linear-gradient(135deg, #00D4AA 0%, #1fdcb8 100%)",
         "night-gradient": "linear-gradient(160deg, #0D1B2A 0%, #1A3A5C 100%)",
       },
